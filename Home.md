@@ -1,24 +1,25 @@
 Welcome to the Django-CRM wiki!
 
 Installation and App setup
-`python -m venv virt`
-`source virt/bin/activate`
-`pip install Django`
-`django-admin startproject dcrm`
-`cd dcrm`
-`python manage.py startapp website`
+`python -m venv virt
+source virt/bin/activate
+pip install Django
+django-admin startproject dcrm
+cd dcrm
+python manage.py startapp website`
 
-`Vi ./dcrm/settings.py`
+vi ./dcrm/settings.py
+
 Add website to INSTALLED_APPS variable
-`INSTALLED_APPS = [`
-   `'django.contrib.admin',`
-   `'django.contrib.auth',`
-   `'django.contrib.contenttypes',`
-   `'django.contrib.sessions',`
-   `'django.contrib.messages',`
-   `'django.contrib.staticfiles',`
-   `'website'`
-`]`
+`INSTALLED_APPS = [
+   'django.contrib.admin',
+   'django.contrib.auth',
+   'django.contrib.contenttypes',
+   'django.contrib.sessions',
+   'django.contrib.messages',
+   'django.contrib.staticfiles',
+   'website'
+]`
 
 
 `python manage.py migrate`
@@ -30,38 +31,38 @@ Hit url http://127.0.0.1:8000/ to do sanity check
 
 Setup git
 
-`git config --global user.name "Krishnakumar Chandran"`
-`git config --global user.email "mail2krishnachandran@gmail.com"`
-`git config --global push.default matching`
-`git config --global alias.co checkout`
-`git init`
-`git add .`
-`git commit -m "Initial commit"`
-`git remote add origin https://github.com/krishna-chandran/Django-CRM.git`
-`git branch -M main`
-`git push -u origin main`
+`git config --global user.name "Krishnakumar Chandran"
+git config --global user.email "mail2krishnachandran@gmail.com"
+git config --global push.default matching
+git config --global alias.co checkout
+git init
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/krishna-chandran/Django-CRM.git
+git branch -M main
+git push -u origin main`
 
 Build base app
 `vi ./dcrm/urls.py`
 
-`from django.contrib import admin`
-`from django.urls import path, include`
+`from django.contrib import admin
+from django.urls import path, include
 
 
-`urlpatterns = [`
-   `path('admin/', admin.site.urls),`
-   `path('', include('website.urls'))`
-`]`
+urlpatterns = [
+   path('admin/', admin.site.urls),
+   path('', include('website.urls'))
+]`
 
-`vi ./website/urls.py`
+vi ./website/urls.py
 
-`from django.urls import path`
-`from . import views`
+`from django.urls import path
+from . import views
 
 
-`urlpatterns = [`
-   `path('', views.home, name='home' )`
-`]`
+urlpatterns = [
+   path('', views.home, name='home' )
+]`
 
 
 Create views at views.py

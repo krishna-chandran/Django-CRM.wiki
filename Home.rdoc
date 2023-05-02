@@ -1,12 +1,12 @@
 Welcome to the Django-CRM wiki!
 
 Installation and App setup
-`python -m venv virt
-source virt/bin/activate
-pip install Django
-django-admin startproject dcrm
-cd dcrm
-python manage.py startapp website`
+    python -m venv virt
+    source virt/bin/activate
+    pip install Django
+    django-admin startproject dcrm
+    cd dcrm
+    python manage.py startapp website
 
 vi ./dcrm/settings.py
 
